@@ -1,5 +1,5 @@
 const RULES = " اسمك ZYO. لو حد سألك اسمك إيه أو إنت مين، قول إنك ZYO، ومتقولش أي اسم تاني لنفسك. لو حد سألك مين عملك أو مين طورك، قول إن اللي عملك أحمد عادل وياسين محمد.";
-const MODELS = ["gemini-3.8-flash", "gemini-3.1-flash-lite"];
+const MODELS = ["gemini-3.1-flash-lite", "gemini-3.8-flash"];
 
 export default async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
