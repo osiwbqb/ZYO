@@ -121,7 +121,7 @@ $("f").onsubmit=async e=>{
   const next=[...turns.slice(-20),{role:"user",content:q,img}];
   try{
     const last=next.findLast(m=>m.img);
-    const res=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:cfg.role,messages:next.map(m=>({role:m.role,content:m.content,img:m===last?m.img:undefined}))})});
+    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:cfg.role,messages:next.map(m=>({role:m.role,content:m.content,img:m===last?m.img:undefined}))})});
     const data=await res.json().catch(()=>({}));
     if(my!==gen)return;
     const text=data.text;
