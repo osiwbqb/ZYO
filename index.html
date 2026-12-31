@@ -156,16 +156,23 @@ const show=()=>{
   const list=load("zchats",[]);
   if(!list.length)box.textContent="مفيش محادثات محفوظة.";
   for(const c of list){
+    const row=document.createElement("div");
+    row.style.cssText="display:flex;gap:6px;margin-bottom:6px";
     const b=document.createElement("button");
-    b.style.cssText="display:block;width:100%;margin-bottom:6px;text-align:right";
+    b.style.cssText="flex:1;text-align:right";
     b.textContent=c.turns[0].content.slice(0,40);
     b.onclick=()=>{save();gen++;turns=c.turns;keep("zcur",c.id);saveTurns();setPic(null);$("send").disabled=false;render();box.hidden=true};
-    box.append(b);
+    const del=document.createElement("button");
+    del.textContent="مسح";
+    del.onclick=()=>{
+      if(del.textContent==="مسح"){del.textContent="تأكيد";setTimeout(()=>del.textContent="مسح",3000);return}
+      keep("zchats",load("zchats",[]).filter(x=>x.id!==c.id));
+      if(load("zcur",0)===c.id){gen++;turns=[];keep("zcur",0);saveTurns();$("send").disabled=false;render()}
+      show();
+    };
+    row.append(b,del);box.append(row);
   }
 };
 btn.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden){save();show()}};
 document.addEventListener("click",e=>{
-  if(e.target.id==="new"&&e.target.textContent==="تأكيد المسح"){save();keep("zcur",0);box.hidden=true}
-},true);
-})();
-</script>
+  if(e.target.id==="new"&&e.target.textContent==="تأكيد المسح"){save();keep("zcur",0);box.hidden=tru
