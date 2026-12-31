@@ -136,8 +136,6 @@ $("f").onsubmit=async e=>{
 $("box").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("f").requestSubmit()}};
 render();
 </script>
-</body>
-</html>
 <script>
 (()=>{
 const box=document.createElement("div");
@@ -175,7 +173,7 @@ const show=()=>{
 };
 btn.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden){save();show()}};
 document.addEventListener("click",e=>{
-  if(e.target.id==="new"&&e.target.textContent==="تأكيد المسح"){save();keep("zcur",0);box.hidden=
+  if(e.target.id==="new"&&e.target.textContent==="تأكيد المسح"){save();keep("zcur",0);box.hidden=true}
 },true);
 })();
 </script>
