@@ -138,34 +138,3 @@ render();
 </script>
 </body>
 </html>
-<script>
-(()=>{
-const box=document.createElement("div");
-box.hidden=true;box.style.cssText="max-height:40vh;overflow:auto";
-const btn=document.createElement("button");btn.textContent="السجل";
-$("new").before(btn);$("log").before(box);
-const save=()=>{
-  if(!turns.length)return;
-  const id=load("zcur",0)||Date.now();
-  const list=load("zchats",[]).filter(c=>c.id!==id);
-  list.unshift({id,turns:turns.map(({role,content})=>({role,content}))});
-  keep("zchats",list.slice(0,20));keep("zcur",id);
-};
-const show=()=>{
-  box.textContent="";
-  const list=load("zchats",[]);
-  if(!list.length)box.textContent="مفيش محادثات محفوظة.";
-  for(const c of list){
-    const b=document.createElement("button");
-    b.style.cssText="display:block;width:100%;margin-bottom:6px;text-align:right";
-    b.textContent=c.turns[0].content.slice(0,40);
-    b.onclick=()=>{save();gen++;turns=c.turns;keep("zcur",c.id);saveTurns();setPic(null);$("send").disabled=false;render();box.hidden=true};
-    box.append(b);
-  }
-};
-btn.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden){save();show()}};
-document.addEventListener("click",e=>{
-  if(e.target.id==="new"&&e.target.textContent==="تأكيد المسح"){save();keep("zcur",0);box.hidden=true}
-},true);
-})();
-</script>
