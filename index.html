@@ -3,179 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZYO</title>
-<script src="https://js.puter.com/v2/"></script>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<title>ZYO 🎄</title>
+<script src="https://js.puter.com/v2/" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f2ff;--card:#fff;--fg:#1b1540;--dim:#645e8a;--line:#ddd8f5;--acc:#5b3df5;--on:#fff;--sun:#ffb020;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#120e2b;--card:#1d1842;--fg:#eeebff;--dim:#a9a3d1;--line:#332c66;--acc:#8b74ff;--on:#120e2b;color-scheme:dark}}
+:root{color-scheme:dark}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--fg);font:16px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif}
-#app{height:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box}
-header,form{display:flex;gap:8px;align-items:center}
-h1{font:800 30px/1 Changa,sans-serif;margin:0;flex:1;direction:ltr;text-align:right}
-h1::after{content:".";color:var(--sun)}
-button,input,textarea,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 12px}
+body{background:radial-gradient(circle at 50% 0,#17573f,#061a14 70%) fixed;color:#fff8ec;font:16px/1.8 Cairo,sans-serif}
+#app{position:relative;z-index:1;height:100%;max-width:720px;margin:auto;display:flex;flex-direction:column;gap:10px;padding:8px 12px 12px;box-sizing:border-box}
+header,form,.row{display:flex;gap:6px;align-items:center}
+h1{flex:1;margin:0;font:34px Lalezar,sans-serif;color:#f6c85f;direction:ltr;text-align:right}
+button,textarea{font:inherit;color:inherit;background:#0f3a2b;border:1px solid #f6c85f66;border-radius:14px;padding:5px 12px}
 button{cursor:pointer}button:disabled{opacity:.5}
-:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
-textarea{width:100%;min-width:0;box-sizing:border-box;resize:none}
-.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
-#set{display:grid;gap:8px}#set[hidden]{display:none}
-#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
-#log:empty::before{content:"ZYO\A اسألني أي حاجة";white-space:pre;margin:auto;text-align:center;font:700 34px/1.8 Changa,sans-serif;color:var(--acc)}
-.m{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
-.u{align-self:flex-start;max-width:85%;background:var(--acc);color:var(--on);padding:8px 14px;border-radius:18px 4px 18px 18px}
-.a{border-inline-start:3px solid var(--sun);padding-inline-start:12px}
-form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;align-items:flex-end}
-form textarea{border:0;background:none}
-#chip{align-self:flex-start}#chip[hidden]{display:none}
-.m img{display:block;max-width:100%;max-height:240px;border-radius:10px}
-.c{display:block;font-size:13px;padding:2px 10px;margin-top:6px}
-/* horror */
-:root,:root:root{--bg:#050203;--card:#16070a;--fg:#f3e6e6;--dim:#a88a8a;--line:#5c0f17;--acc:#b0101f;--on:#fff;--sun:#ff2a2a;color-scheme:dark}
-body{background:radial-gradient(ellipse at 50% 0,#2a0509,#050203 65%) fixed}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 30px #000}
-#app{position:relative;z-index:1}
-h1,#log:empty::before{font-family:"Aref Ruqaa",serif;text-shadow:0 0 6px #ff2a2a,0 0 24px #b0101f;animation:flick 5s infinite}
-#log:empty::before{content:"النسخه المرعبه";color:#ff2a2a;font-size:44px;padding-top:80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M2 6Q14 0 27 15Q10 20 2 6ZM58 6Q46 0 33 15Q50 20 58 6Z' fill='%23ff1a1a'/%3E%3Cpath d='M15 6v11M45 6v11' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") top center/150px no-repeat;animation:flick 3s infinite}
-button,select,form{box-shadow:0 0 10px #b0101f55}
-.main,.u{background:linear-gradient(160deg,#c4121f,#4d040a);border-color:#ff3b3b55}
-.a{background:linear-gradient(90deg,transparent,#16070acc)}
-.fx{position:fixed;pointer-events:none;z-index:0}
-.eyes{width:56px;animation:blink 6s infinite;filter:drop-shadow(0 0 6px #f00)}
-.spider{top:0;left:12%;width:46px;animation:drop 7s ease-in-out infinite alternate}
-.bat{width:60px;animation:fly 14s linear infinite;opacity:.7}
-@keyframes flick{0%,92%,96%,100%{opacity:1}94%,98%{opacity:.35}}
-@keyframes blink{0%,44%,52%,100%{opacity:.85}48%{opacity:0}}
-@keyframes drop{from{transform:translateY(-60px)}to{transform:translateY(40px)}}
-@keyframes fly{from{transform:translateX(-80px)}50%{transform:translate(50vw,30px)}to{transform:translateX(110vw)}}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+.main,.u{background:#b3202e}
+.lights{text-align:center;letter-spacing:10px;font-size:9px;line-height:1;overflow:hidden;white-space:nowrap;animation:blink 1.6s infinite alternate}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#log:empty::before{content:"🎄\A كل سنة وإنت طيب";white-space:pre;margin:auto;text-align:center;font:32px/2 Lalezar,sans-serif;color:#f6c85f}
+.m{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;border-radius:16px;padding:8px 14px;max-width:90%}
+.u{align-self:flex-start}.a{align-self:flex-end;background:#fff8ec;color:#14291f}
+.m img{display:block;max-width:100%;border-radius:10px}
+.a button{display:block;color:#fff8ec;font-size:13px}
+.panel{max-height:40vh;overflow:auto;display:grid;gap:6px}
+[hidden]{display:none!important}
+textarea{width:100%;box-sizing:border-box;resize:none}
+form{flex-wrap:wrap}
+.snow{position:fixed;top:-20px;pointer-events:none;color:#fff;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+@keyframes blink{to{filter:hue-rotate(60deg) brightness(1.4)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.snow{display:none}}
 </style>
 </head>
 <body>
-<svg class="fx spider" viewBox="0 0 40 120" aria-hidden="true"><path d="M20 0v86" stroke="#776" /><g stroke="#a3121d" stroke-width="2" fill="none"><path d="M20 96L6 82 2 92M20 100L4 98 1 110M20 104L7 112 8 120M20 96l14-14 4 10M20 100l16-2 3 12M20 104l13 8-1 8"/></g><ellipse cx="20" cy="102" rx="9" ry="12" fill="#2b0306" stroke="#a3121d"/><path d="M16 110h2m4 0h2" stroke="#f22" stroke-width="2"/></svg><svg class="fx eyes" style="top:38%;left:8px" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 8Q14 0 26 13Q12 18 2 8ZM58 8Q46 0 34 13Q48 18 58 8Z" fill="#ff1a1a"/><path d="M14 7v7M46 7v7" stroke="#000" stroke-width="2.5"/></svg><svg class="fx eyes" style="bottom:22%;right:10px;width:40px;animation-delay:-3s" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 8Q14 0 26 13Q12 18 2 8ZM58 8Q46 0 34 13Q48 18 58 8Z" fill="#ff1a1a"/><path d="M14 7v7M46 7v7" stroke="#000" stroke-width="2.5"/></svg><svg class="fx bat" style="top:18%;left:0" viewBox="0 0 64 30" aria-hidden="true"><path d="M32 10l3-6 1 7C45 2 56 3 64 8c-8 0-9 6-10 11-5-5-9-3-11 2-4-5-7-3-11 6-4-9-7-11-11-6-2-5-6-7-11-2C9 14 8 8 0 8c8-5 19-6 28 3l1-7z" fill="#6e0b13"/></svg><svg class="fx bat" style="top:62%;left:0;width:36px;animation-delay:-7s" viewBox="0 0 64 30" aria-hidden="true"><path d="M32 10l3-6 1 7C45 2 56 3 64 8c-8 0-9 6-10 11-5-5-9-3-11 2-4-5-7-3-11 6-4-9-7-11-11-6-2-5-6-7-11-2C9 14 8 8 0 8c8-5 19-6 28 3l1-7z" fill="#6e0b13"/></svg>
 <div id="app">
-<header><h1 id="title">ZYO</h1><select hidden id="model" aria-label="وضع الرد"><option value="claude-fable-5-2">الأقوى</option><option value="claude-opus-5-6">قوي</option><option value="claude-haiku-5-5" selected>سريع</option></select><button id="gear">الإعدادات</button><button id="new">جديدة</button></header>
-<div id="set" hidden>
-<input id="name" hidden>
-<label>شخصيته ووظيفته <textarea id="role" rows="3"></textarea></label>
-<button id="save" class="main">حفظ</button>
-</div>
+<header><h1>ZYO 🎅</h1><button id="gear">الإعدادات</button><button id="hist">السجل</button><button id="new">جديدة</button></header>
+<div class="lights">🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵</div>
+<div id="set" class="panel" hidden><label>شخصيته <textarea id="role" rows="3"></textarea></label><button id="save" class="main">حفظ</button></div>
+<div id="list" class="panel" hidden></div>
 <div id="log" aria-live="polite"></div>
 <button id="chip" hidden>صورة مرفقة ✕</button>
-<form id="f"><input id="file" type="file" accept="image/*" hidden><button type="button" id="pick" aria-label="إرفاق صورة">صورة</button><button type="button" id="draw">ارسم</button><textarea id="box" rows="2" placeholder="اكتب رسالتك" aria-label="رسالتك"></textarea><button id="send" class="main">إرسال</button></form>
+<form id="f">
+<textarea id="box" rows="2" placeholder="اكتب رسالتك ✨" aria-label="رسالتك"></textarea>
+<input id="file" type="file" accept="image/*" hidden>
+<button type="button" id="pick">📷 صورة</button><button type="button" id="draw">🎨 ارسم</button><button id="send" class="main">🎁 إرسال</button>
+</form>
 </div>
 <script>
 const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||"";if(cls)e.className=cls;return e};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let cfg=load("pcfg",{name:"ZYO",role:"مساعد ودود ومفيد، يرد بلغة ولهجة المستخدم وباختصار. يكتب نص عادي من غير Markdown."});
-cfg.name="ZYO";
-let turns=load("pturns",[]), gen=0, pic=null;
+let role=load("pcfg",{}).role||"مساعد ودود ومفيد، يرد بلغة ولهجة المستخدم.";
+let turns=load("pturns",[]),chat=load("zcur",0)||Date.now(),gen=0,pic=null;
+
+function store(){
+  const clean=turns.map(({role,content})=>({role,content}));
+  keep("pturns",clean);keep("zcur",chat);
+  if(!clean.length)return;
+  const list=load("zchats",[]).filter(c=>c.id!==chat);
+  keep("zchats",[{id:chat,turns:clean},...list].slice(0,20));
+}
+function bubble(text,cls){
+  const d=el("div",text,"m "+cls);$("log").append(d);$("log").scrollTop=$("log").scrollHeight;return d;
+}
+function addCopy(d,text){
+  const b=el("button","نسخ");
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent="اتنسخ"}catch{b.textContent="ما اتنسخش"}};
+  d.append(b);
+}
+function addImg(d,src){const i=el("img");i.src=src;i.alt="صورة";d.append(i)}
+function render(){
+  $("log").textContent="";$("role").value=role;
+  for(const m of turns){
+    const d=bubble(m.content,m.role==="user"?"u":"a");
+    if(m.img)addImg(d,m.img);
+    if(m.role==="assistant")addCopy(d,m.content);
+  }
+}
+function open(id,list){gen++;chat=id;turns=list;setPic(null);$("send").disabled=false;store();render()}
+function history(){
+  const box=$("list"),list=load("zchats",[]);
+  box.textContent=list.length?"":"مفيش محادثات محفوظة.";
+  for(const c of list){
+    const row=el("div","","row"),go=el("button",c.turns[0].content.slice(0,35)),del=el("button","مسح");
+    go.style.flex="1";
+    go.onclick=()=>{open(c.id,c.turns);box.hidden=true};
+    del.onclick=()=>{
+      if(del.textContent==="مسح"){del.textContent="تأكيد";return}
+      keep("zchats",load("zchats",[]).filter(x=>x.id!==c.id));
+      if(c.id===chat)open(Date.now(),[]);
+      history();
+    };
+    row.append(go,del);box.append(row);
+  }
+}
 function setPic(u){pic=u;$("chip").hidden=!u;$("file").value=""}
+
+$("gear").onclick=()=>$("set").hidden=!$("set").hidden;
+$("save").onclick=()=>{role=$("role").value.trim();keep("pcfg",{role});$("set").hidden=true};
+$("hist").onclick=()=>{$("list").hidden=!$("list").hidden;if(!$("list").hidden){store();history()}};
+$("new").onclick=()=>{store();$("list").hidden=true;open(Date.now(),[])};
 $("pick").onclick=()=>$("file").click();
 $("chip").onclick=()=>setPic(null);
 $("file").onchange=async()=>{
   const f=$("file").files[0];if(!f)return;
   try{
     const im=await createImageBitmap(f),k=Math.min(1,1280/Math.max(im.width,im.height));
-    const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-    setPic(c.toDataURL("image/jpeg",0.85));
-  }catch{setPic(null);alert("الصورة دي مش مدعومة، جرّب JPG أو PNG.")}
+    const c=el("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    setPic(c.toDataURL("image/jpeg",.85));
+  }catch{setPic(null);alert("الصورة دي مش مدعومة.")}
 };
-function addImg(d,u){const i=new Image();i.src=u;i.alt="صورة مرفقة";d.prepend(i)}
-const saveTurns=()=>keep("pturns",turns.map(({role,content})=>({role,content})));
-const toApi=list=>{const last=list.findLast(m=>m.img);return list.map(m=>({role:m.role,content:m===last?[{type:"text",text:m.content},{type:"image_url",image_url:{url:m.img}}]:m.content}))};
-function bubble(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("log").append(d);$("log").scrollTop=$("log").scrollHeight;return d}
-function addCopy(d,t){const b=document.createElement("button");b.className="c";b.textContent="نسخ";b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent="اتنسخ"}catch{b.textContent="ما اتنسخش"}setTimeout(()=>b.textContent="نسخ",2000)};d.append(b)}
-$("draw").onclick=async()=>{
-  const q=$("box").value.trim();if($("send").disabled)return;
-  if(!q){$("box").placeholder="اكتب وصف الصورة ودوس ارسم";$("box").focus();return}
-  const my=++gen;$("send").disabled=true;$("box").value="";bubble("ارسم: "+q,"u");const out=bubble("بيرسم...","a");
+$("f").onsubmit=async e=>{
+  e.preventDefault();
+  const typed=$("box").value.trim(),img=pic;
+  if((!typed&&!img)||$("send").disabled)return;
+  const q=typed||"إيه اللي في الصورة دي؟",my=++gen;
+  $("send").disabled=true;$("box").value="";setPic(null);
+  const mine=bubble(q,"u");if(img)addImg(mine,img);
+  const out=bubble("ثانية واحدة... ❄️","a");
+  const next=[...turns.slice(-20),{role:"user",content:q,img}];
   try{
-    if(!window.puter)throw new Error("مكتبة Puter ما اتحملتش.");
-    if(!puter.auth.isSignedIn())await puter.auth.signIn();
-    const art=await puter.ai.txt2img(q);
+    const last=[...next].reverse().find(m=>m.img);
+    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role,messages:next.map(m=>({role:m.role,content:m.content,img:m===last?m.img:undefined}))})});
+    const data=await res.json().catch(()=>({}));
     if(my!==gen)return;
-    art.alt=q;out.textContent="";out.append(art);
-    turns=[...turns,{role:"user",content:"ارسم: "+q},{role:"assistant",content:"(رسمت الصورة المطلوبة)"}];saveTurns();
+    if(!data.text)throw new Error(data.error||"مفيش رد، جرّب تاني.");
+    out.textContent=data.text;addCopy(out,data.text);
+    turns=[...next,{role:"assistant",content:data.text}];store();
   }catch(err){
     if(my!==gen)return;
-    out.textContent="ما عرفتش أرسم: "+(err?.message||err?.error?.message||"جرّب تاني");$("box").value=q;
+    out.textContent="حصلت مشكلة: "+err.message;$("box").value=typed;setPic(img);
   }
   $("send").disabled=false;
 };
-function render(){
-  $("title").textContent=cfg.name;$("name").value=cfg.name;$("role").value=cfg.role;
-  $("log").textContent="";for(const m of turns){const d=bubble(m.content,m.role==="user"?"u":"a");if(m.img)addImg(d,m.img);if(m.role==="assistant")addCopy(d,m.content)}
-}
-$("gear").onclick=()=>$("set").hidden=!$("set").hidden;
-$("save").onclick=()=>{cfg={name:"ZYO",role:$("role").value.trim()};keep("pcfg",cfg);$("set").hidden=true;render()};
-$("new").onclick=()=>{if(turns.length&&$("new").textContent!=="تأكيد المسح"){$("new").textContent="تأكيد المسح";setTimeout(()=>$("new").textContent="جديدة",3000);return}$("new").textContent="جديدة";gen++;turns=[];setPic(null);saveTurns();$("send").disabled=false;render()};
-$("f").onsubmit=async e=>{
-  e.preventDefault();
-  const typed=$("box").value.trim(),img=pic;if((!typed&&!img)||$("send").disabled)return;
-  const q=typed||"إيه اللي في الصورة دي؟";
-  const my=++gen;$("send").disabled=true;$("box").value="";const mine=bubble(q,"u");if(img)addImg(mine,img);setPic(null);const out=bubble("بيفكر...","a");
-  const next=[...turns.slice(-20),{role:"user",content:q,img}];
+$("draw").onclick=async()=>{
+  const q=$("box").value.trim();
+  if(!q){$("box").placeholder="اكتب وصف الصورة ودوس ارسم";return}
+  if($("send").disabled)return;
+  const my=++gen;$("send").disabled=true;
+  const out=bubble("برسم... 🎨","a");
   try{
-    const last=next.findLast(m=>m.img);
-    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:cfg.role,messages:next.map(m=>({role:m.role,content:m.content,img:m===last?m.img:undefined}))})});
-    const data=await res.json().catch(()=>({}));
+    if(!window.puter)throw new Error("مكتبة الرسم ما اتحملتش.");
+    if(!puter.auth.isSignedIn())await puter.auth.signIn();
+    const art=await puter.ai.txt2img(q);
     if(my!==gen)return;
-    const text=data.text;
-    if(!text)throw new Error(data.error||"مفيش رد، جرّب تاني.");
-    out.textContent=text;addCopy(out,text);turns=[...next,{role:"assistant",content:text}];saveTurns();
+    out.textContent="";out.append(art);$("box").value="";
   }catch(err){
     if(my!==gen)return;
-    out.textContent="حصلت مشكلة: "+(err?.message||err?.error?.message||err?.msg||err?.error||"تسجيل الدخول ما اكتملش");$("box").value=typed;setPic(img);
+    out.textContent="ما عرفتش أرسم، غالباً رصيد Puter خلص.";
   }
   $("send").disabled=false;
 };
 $("box").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("f").requestSubmit()}};
+for(let i=0;i<25;i++){
+  const s=el("span","❄","snow");
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=7+Math.random()*8+"s";
+  s.style.animationDelay=-Math.random()*15+"s";
+  document.body.append(s);
+}
 render();
-</script>
-<script>
-(()=>{
-const box=document.createElement("div");
-box.hidden=true;box.style.cssText="max-height:40vh;overflow:auto";
-const btn=document.createElement("button");btn.textContent="السجل";
-$("new").before(btn);$("log").before(box);
-const save=()=>{
-  if(!turns.length)return;
-  const id=load("zcur",0)||Date.now();
-  const list=load("zchats",[]).filter(c=>c.id!==id);
-  list.unshift({id,turns:turns.map(({role,content})=>({role,content}))});
-  keep("zchats",list.slice(0,20));keep("zcur",id);
-};
-const show=()=>{
-  box.textContent="";
-  const list=load("zchats",[]);
-  if(!list.length)box.textContent="مفيش محادثات محفوظة.";
-  for(const c of list){
-    const row=document.createElement("div");
-    row.style.cssText="display:flex;gap:6px;margin-bottom:6px";
-    const b=document.createElement("button");
-    b.style.cssText="flex:1;text-align:right";
-    b.textContent=c.turns[0].content.slice(0,40);
-    b.onclick=()=>{save();gen++;turns=c.turns;keep("zcur",c.id);saveTurns();setPic(null);$("send").disabled=false;render();box.hidden=true};
-    const del=document.createElement("button");
-    del.textContent="مسح";
-    del.onclick=()=>{
-      if(del.textContent==="مسح"){del.textContent="تأكيد";setTimeout(()=>del.textContent="مسح",3000);return}
-      keep("zchats",load("zchats",[]).filter(x=>x.id!==c.id));
-      if(load("zcur",0)===c.id){gen++;turns=[];keep("zcur",0);saveTurns();$("send").disabled=false;render()}
-      show();
-    };
-    row.append(b,del);box.append(row);
-  }
-};
-btn.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden){save();show()}};
-document.addEventListener("click",e=>{
-  if(e.target.id==="new"&&e.target.textContent==="تأكيد المسح"){save();keep("zcur",0);box.hidden=true}
-},true);
-})();
 </script>
 </body>
 </html>
